@@ -2,51 +2,84 @@
 <html lang="mr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SHIVPRATAP GRAPHICS | Online Service Center</title>
+<title>SHIVPRATAP GRAPHICS | Online Form & Services</title>
 <style>
-:root{--navy:#12345a;--blue:#1769aa;--gold:#f4b942;--bg:#f4f7fb;--ink:#1c2b3a}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}header{background:linear-gradient(135deg,#102d50,#1769aa);color:white;padding:38px 18px;text-align:center}header .mark{display:inline-grid;place-items:center;width:64px;height:64px;border:2px solid #fff;border-radius:18px;font-weight:900;font-size:25px;margin-bottom:10px}h1{margin:4px 0;font-size:clamp(26px,5vw,40px);letter-spacing:.5px}header p{margin:8px 0 0;color:#e5f1ff}.wrap{max-width:1050px;margin:auto;padding:22px 16px}.intro{text-align:center;margin:4px auto 22px;max-width:700px}.intro h2{color:var(--navy);margin-bottom:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:white;border:1px solid #e0e8f0;border-radius:14px;padding:17px;box-shadow:0 4px 15px #18395a0b}.card h3{margin:0 0 12px;color:var(--navy);font-size:18px}.links{display:grid;gap:9px}.links a{display:block;padding:10px 12px;border-radius:9px;background:#f0f6fc;color:#14558e;text-decoration:none;font-weight:600}.links a:hover{background:#e1effc}.tag{display:inline-block;background:#fff2d6;color:#7c5200;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700}.notice{margin-top:20px;background:#fff8e8;border:1px solid #f2d99f;border-radius:12px;padding:15px;font-size:14px;line-height:1.6}.contact{text-align:center;background:white;border-radius:14px;padding:20px;margin-top:18px}.contact a{color:#1769aa;font-weight:700}.wa{display:inline-block;margin-top:8px;padding:12px 20px;border-radius:999px;background:#168a4a;color:#fff!important;text-decoration:none}.float-wa{position:fixed;right:18px;bottom:18px;background:#168a4a;color:#fff;text-decoration:none;padding:13px 18px;border-radius:999px;font-weight:800;box-shadow:0 5px 18px #0003;z-index:10}footer{text-align:center;padding:22px;color:#627487;font-size:13px}
-</style>
-</head>
+:root{--navy:#12345a;--blue:#1d5fa7;--bg:#f3f6fb;--ink:#182536;--green:#137a45;--red:#b42318;--amber:#946200}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#102b4d,#2368a8);color:white;padding:30px 18px;text-align:center}
+header h1{margin:0;font-size:clamp(25px,5vw,38px)}header p{margin:9px 0 0}
+.wrap{max-width:1120px;margin:22px auto;padding:0 16px}.tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+input,select{padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:15px;background:white}
+#search{flex:1;min-width:210px}.categories{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
+.cat{border:1px solid #cbd5e1;background:white;border-radius:22px;padding:9px 14px;cursor:pointer}.cat.active{background:var(--navy);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:white;border:1px solid #e1e8f0;border-radius:14px;padding:17px;box-shadow:0 3px 12px #193b5b0a}
+.card h3{margin:0 0 8px;font-size:19px}.card p{color:#536273;font-size:14px;white-space:pre-line}
+.meta{font-size:13px;color:#526174;line-height:1.7}.status{display:inline-block;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:bold;margin:0 0 10px;background:#e9f2ff;color:#18538a}
+.status.close{background:#fff1d6;color:var(--amber)}.status.closed{background:#fee8e7;color:var(--red)}
+.card a{display:inline-block;background:var(--blue);color:white;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:bold;margin-top:10px}
+.notice{background:#fff8df;border:1px solid #f0d98d;padding:12px;border-radius:10px;font-size:14px}
+.noticebox{background:white;border:1px solid #e1e8f0;border-radius:12px;padding:14px;margin:14px 0}.noticebox h2{font-size:18px;margin:0 0 8px}
+footer{text-align:center;color:#65758a;padding:30px 12px}.contact{position:fixed;right:18px;bottom:18px;background:#168b50;color:white;text-decoration:none;padding:14px 18px;border-radius:28px;box-shadow:0 4px 16px #0002;font-weight:bold}
+@media(max-width:520px){.contact{right:10px;bottom:10px}}
+</style></head>
 <body>
-<header><div class="mark">SG</div><h1>SHIVPRATAP GRAPHICS</h1><p>ONLINE SERVICE CENTER</p><p>आपल्या डिजिटल सेवांसाठी उपयुक्त अधिकृत वेबसाइट्स एकाच ठिकाणी</p><p lang="en">Useful official websites for your digital services — all in one place</p></header>
+<header><h1>SHIVPRATAP GRAPHICS</h1><p>ऑनलाइन फॉर्म व सेवा केंद्र | Online Forms & Services</p><p>नवीन अर्ज, सरकारी योजना आणि महत्त्वाच्या सेवा एकाच ठिकाणी</p></header>
 <main class="wrap">
-<section class="intro"><span class="tag">आपले स्वागत आहे</span><h2>महत्त्वाच्या ऑनलाइन सेवा | Important Online Services</h2><p>खालील बटणांवर क्लिक करून संबंधित अधिकृत पोर्टलला भेट द्या. | Click a link below to visit the relevant official portal.</p></section>
-<div class="grid">
-<section class="card"><h3>🏛️ महाराष्ट्र सरकारी सेवा</h3><div class="links">
-<a href="https://aaplesarkar.mahaonline.gov.in/en" target="_blank" rel="noopener">आपले सरकार – दाखले व सेवा ↗</a>
-<a href="https://mahadbt.maharashtra.gov.in/" target="_blank" rel="noopener">MahaDBT – शिष्यवृत्ती / योजना ↗</a>
-<a href="https://www.maharashtra.gov.in/" target="_blank" rel="noopener">महाराष्ट्र शासन ↗</a>
-<a href="https://grievances.maharashtra.gov.in/" target="_blank" rel="noopener">तक्रार निवारण पोर्टल ↗</a>
-</div></section>
-<section class="card"><h3>🪪 ओळखपत्र व डिजिटल सेवा</h3><div class="links">
-<a href="https://uidai.gov.in/" target="_blank" rel="noopener">UIDAI – आधार अधिकृत वेबसाइट ↗</a>
-<a href="https://www.incometax.gov.in/" target="_blank" rel="noopener">Income Tax – PAN संबंधित सेवा ↗</a>
-<a href="https://www.digilocker.gov.in/" target="_blank" rel="noopener">DigiLocker ↗</a>
-<a href="https://www.nvsp.in/" target="_blank" rel="noopener">मतदार सेवा पोर्टल ↗</a>
-</div></section>
-<section class="card"><h3>🌾 शेतकरी व जमीन नोंदी</h3><div class="links">
-<a href="https://mahabhumi.gov.in/" target="_blank" rel="noopener">महाभूमी – ७/१२ व जमीन नोंदी ↗</a>
-<a href="https://pmkisan.gov.in/" target="_blank" rel="noopener">PM-KISAN ↗</a>
-<a href="https://pmfby.gov.in/" target="_blank" rel="noopener">प्रधानमंत्री पीक विमा योजना ↗</a>
-</div></section>
-<section class="card"><h3>🎓 शिक्षण व नोकरी</h3><div class="links">
-<a href="https://scholarships.gov.in/" target="_blank" rel="noopener">National Scholarship Portal ↗</a>
-<a href="https://www.nta.ac.in/" target="_blank" rel="noopener">NTA – परीक्षा माहिती ↗</a>
-<a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">National Career Service ↗</a>
-<a href="https://www.maharashtra.gov.in/" target="_blank" rel="noopener">महाराष्ट्र शासन – भरती सूचना ↗</a>
-</div></section>
-<section class="card"><h3>🛂 इतर महत्त्वाच्या सेवा</h3><div class="links">
-<a href="https://www.passportindia.gov.in/" target="_blank" rel="noopener">Passport Seva ↗</a>
-<a href="https://www.epfindia.gov.in/" target="_blank" rel="noopener">EPFO ↗</a>
-<a href="https://www.irctc.co.in/" target="_blank" rel="noopener">IRCTC ↗</a>
-</div></section>
-<section class="card"><h3>🖨️ ग्राफिक्स व डिझाइन</h3><div class="links">
-<a href="https://www.canva.com/" target="_blank" rel="noopener">Canva – डिझाइन टूल ↗</a>
-<a href="https://www.remove.bg/" target="_blank" rel="noopener">Background Remover ↗</a>
-<a href="https://www.ilovepdf.com/" target="_blank" rel="noopener">PDF Tools ↗</a>
-</div></section>
-</div>
-<div class="notice"><strong>महत्त्वाची सूचना:</strong> SHIVPRATAP GRAPHICS ही स्वतंत्र माहिती/लिंक सुविधा आहे; ही कोणत्याही सरकारी विभागाची अधिकृत वेबसाइट नाही. अर्ज, पात्रता, शुल्क व अंतिम नियम संबंधित अधिकृत पोर्टलवर तपासा. ग्राहकांचे आधार क्रमांक, पासवर्ड किंवा OTP वेबसाइटवर साठवू नका किंवा कोणाशीही शेअर करू नका.</div>
-<section class="contact"><h3>संपर्क | Contact Us</h3><p>SHIVPRATAP GRAPHICS</p><p>मोबाईल / WhatsApp: <strong>9067025081</strong></p><a class="wa" href="https://wa.me/919067025081?text=Namaskar%2C%20mala%20online%20sevebaddal%20mahiti%20havi%20aahe." target="_blank" rel="noopener">WhatsApp वर संपर्क करा | Contact on WhatsApp</a></section>
-</main><a class="float-wa" href="https://wa.me/919067025081?text=Namaskar%2C%20mala%20online%20sevebaddal%20mahiti%20havi%20aahe." target="_blank" rel="noopener" aria-label="WhatsApp contact">WhatsApp</a><footer>© SHIVPRATAP GRAPHICS · Online Service Center</footer>
-</body></html>
+<div class="notice">महत्त्वाची सूचना: अर्ज करण्यापूर्वी अधिकृत पोर्टलवरील पात्रता, कागदपत्रे, शुल्क आणि अंतिम तारीख तपासा. फॉर्मची अंतिम तारीख संबंधित अधिकृत संकेतस्थळावरून खात्री करा.</div>
+<section id="announcements" class="noticebox" hidden><h2>🔔 नवीन फॉर्म सूचना</h2><div id="noticeList"></div></section>
+<div class="tools"><input id="search" placeholder="फॉर्म / सेवा शोधा... Search forms..."><select id="language"><option value="mr">मराठी</option><option value="en">English</option></select></div>
+<div id="categories" class="categories"></div><div id="links" class="grid"><p>सेवा लोड होत आहेत...</p></div>
+</main>
+<a class="contact" href="https://wa.me/919067025081" target="_blank" rel="noopener">WhatsApp: 9067025081</a>
+<footer>© <span id="year"></span> SHIVPRATAP GRAPHICS</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="PASTE_YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY="PASTE_YOUR_SUPABASE_ANON_KEY";
+const ready=SUPABASE_URL.startsWith("https://")&&!SUPABASE_ANON_KEY.startsWith("PASTE_");
+const db=ready?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+let allLinks=[],allCats=[],activeCat="all",lang="mr";
+$("year");
+document.getElementById("year").textContent=new Date().getFullYear();
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fmt(d){if(!d)return "—";return new Date(d+"T00:00:00").toLocaleDateString(lang==="mr"?"mr-IN":"en-IN");}
+function statusOf(x){
+ const today=new Date();today.setHours(0,0,0,0);
+ const end=x.end_date?new Date(x.end_date+"T00:00:00"):null;
+ const start=x.start_date?new Date(x.start_date+"T00:00:00"):null;
+ if(end&&end<today)return {mr:"बंद",en:"Closed",cls:"closed"};
+ if(end){const days=Math.ceil((end-today)/86400000);if(days<=7)return {mr:"अंतिम तारीख जवळ",en:"Last date soon",cls:"close"};}
+ if(start&&start>today)return {mr:"लवकरच सुरू",en:"Coming soon",cls:""};
+ return {mr:"नवीन / सुरू",en:"New / Open",cls:""};
+}
+function renderCats(){
+ const el=document.getElementById("categories");
+ el.innerHTML=[{id:"all",name_mr:"सर्व फॉर्म",name_en:"All forms"},...allCats].map(c=>
+ `<button class="cat ${activeCat===c.id?"active":""}" data-id="${esc(c.id)}">${esc(lang==="mr"?c.name_mr:c.name_en||c.name_mr)}</button>`).join("");
+ el.querySelectorAll("button").forEach(b=>b.onclick=()=>{activeCat=b.dataset.id;renderCats();renderLinks();});
+}
+function renderNotices(){
+ const rows=allLinks.filter(x=>x.show_notice && statusOf(x).cls!=="closed");
+ const box=document.getElementById("announcements");
+ box.hidden=!rows.length;
+ document.getElementById("noticeList").innerHTML=rows.map(x=>`<p>🔔 <b>${esc(lang==="mr"?x.title_mr:x.title_en||x.title_mr)}</b> — ${esc(lang==="mr"?"अंतिम तारीख":"Last date")}: ${fmt(x.end_date)}</p>`).join("");
+}
+function renderLinks(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const rows=allLinks.filter(x=>(activeCat==="all"||x.category_id===activeCat)&&(`${x.title_mr} ${x.title_en} ${x.description_mr} ${x.description_en}`).toLowerCase().includes(q));
+ document.getElementById("links").innerHTML=rows.length?rows.map(x=>{
+ const st=statusOf(x),docs=x.documents||"";
+ return `<article class="card"><span class="status ${st.cls}">${lang==="mr"?st.mr:st.en}</span><h3>${esc(lang==="mr"?x.title_mr:x.title_en||x.title_mr)}</h3><p>${esc(lang==="mr"?x.description_mr:x.description_en||x.description_mr||"")}</p><div class="meta"><b>${lang==="mr"?"फॉर्म सुरू":"Starts"}:</b> ${fmt(x.start_date)}<br><b>${lang==="mr"?"शेवटची तारीख":"Last date"}:</b> ${fmt(x.end_date)}<br><b>${lang==="mr"?"आवश्यक कागदपत्रे":"Required documents"}:</b><br>${esc(docs||"—")}</div><a href="${esc(x.url)}" target="_blank" rel="noopener">${lang==="mr"?"अधिकृत फॉर्म उघडा":"Open official form"} ↗</a></article>`;
+ }).join(""):`<p>सध्या या विभागात फॉर्म उपलब्ध नाहीत.</p>`;
+}
+async function load(){
+ if(!db){document.getElementById("links").innerHTML="<p>वेबसाइटचे Supabase कनेक्शन अजून सेट केलेले नाही. README_MR.txt मधील सेटअप पूर्ण करा.</p>";return;}
+ const [c,l]=await Promise.all([db.from("categories").select("*").order("name_mr"),db.from("service_links").select("*").order("created_at",{ascending:false})]);
+ if(c.error||l.error){document.getElementById("links").textContent="डेटा लोड झाला नाही. Supabase सेटिंग तपासा.";return;}
+ allCats=c.data||[];allLinks=l.data||[];renderCats();renderNotices();renderLinks();
+}
+document.getElementById("search").addEventListener("input",renderLinks);
+document.getElementById("language").addEventListener("change",e=>{lang=e.target.value;renderCats();renderNotices();renderLinks();});
+load();
+</script></body></html>

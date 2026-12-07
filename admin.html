@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin | SHIVPRATAP GRAPHICS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#172334;font-family:Arial,"Noto Sans Devanagari",sans-serif}
+header{background:#12345a;color:#fff;padding:22px;text-align:center}main{max-width:1000px;margin:24px auto;padding:0 14px}
+.panel{background:white;padding:20px;border-radius:14px;box-shadow:0 4px 18px #17385c12;margin-bottom:18px}
+input,select,textarea,button{font-size:15px;padding:11px;border:1px solid #cbd5e1;border-radius:8px;width:100%;margin:5px 0;font-family:inherit}
+textarea{min-height:78px;resize:vertical}button{background:#1d5fa7;color:#fff;border:0;font-weight:bold;cursor:pointer}button.secondary{background:#e8eef6;color:#17385c}button.danger{background:#b42318}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{border:1px solid #e0e7ef;border-radius:10px;padding:12px;margin:9px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.item small{display:block;color:#64748b;overflow-wrap:anywhere}.actions{display:flex;gap:6px}.actions button{width:auto;white-space:nowrap}
+.hidden{display:none}.muted{color:#64748b;font-size:14px}.status{padding:10px;border-radius:8px;background:#eef5ff;margin:10px 0;white-space:pre-wrap}
+label{display:block;font-weight:bold;font-size:14px;margin-top:9px}.check{display:flex;gap:9px;align-items:center;font-weight:normal}.check input{width:auto}
+@media(max-width:620px){.row{grid-template-columns:1fr}.item{display:block}.actions{margin-top:8px}}
+</style></head><body>
+<header><h1>SHIVPRATAP GRAPHICS</h1><div>Admin Panel</div></header>
+<main>
+<section id="login" class="panel"><h2>Admin Login</h2><p class="muted">तुझा Username आणि Password वापरून Login कर.</p>
+<input id="username" placeholder="Username" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password">
+<button id="loginBtn">Login</button><div id="loginMsg" class="status">Supabase setup पूर्ण केल्यावर Admin Login सुरू होईल.</div></section>
+<section id="dashboard" class="hidden">
+<div class="panel"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2>Dashboard</h2><button id="logout" class="secondary" style="width:auto">Logout</button></div><p class="muted">इथे केलेले बदल मुख्य वेबसाइटवर दिसतील.</p></div>
+<div class="panel"><h2>Category व्यवस्थापन</h2><input id="catMr" placeholder="विभागाचे नाव (मराठी)"><input id="catEn" placeholder="Category name (English)"><button id="addCat">Add Category</button><div id="catList"></div></div>
+<div class="panel"><h2>नवीन फॉर्म / लिंक Add किंवा Edit करा</h2>
+<label>फॉर्मचे नाव (मराठी) *</label><input id="titleMr" placeholder="उदा. नवीन शिष्यवृत्ती अर्ज">
+<label>Form name (English)</label><input id="titleEn" placeholder="e.g. New Scholarship Application">
+<label>फॉर्मची अधिकृत लिंक *</label><input id="url" placeholder="https://...">
+<div class="row"><div><label>फॉर्म सुरू होण्याची तारीख</label><input id="startDate" type="date"></div><div><label>शेवटची तारीख</label><input id="endDate" type="date"></div></div>
+<div class="row"><div><label>वर्णन (मराठी)</label><textarea id="descMr" placeholder="फॉर्मबद्दल थोडक्यात माहिती"></textarea></div><div><label>Description (English)</label><textarea id="descEn" placeholder="Short form description"></textarea></div></div>
+<label>आवश्यक कागदपत्रांची यादी</label><textarea id="documents" placeholder="उदा. आधार कार्ड&#10;फोटो&#10;उत्पन्न दाखला"></textarea>
+<label>Category निवडा *</label><select id="category"><option value="">Category निवडा</option></select>
+<label>फॉर्म स्टेटस</label><select id="manualStatus"><option value="new">New / नवीन</option><option value="open">Open / सुरू</option><option value="soon">Last Date जवळ</option><option value="closed">Closed / बंद</option></select>
+<label class="check"><input id="showNotice" type="checkbox" checked> नवीन फॉर्मची सूचना वेबसाइटवर दाखवा</label>
+<input id="editId" type="hidden"><button id="saveLink">Add Form / Link</button><button id="cancelEdit" class="secondary hidden">Cancel Edit</button><div id="linkList"></div></div>
+<div id="dashMsg" class="status"></div>
+</section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="PASTE_YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY="PASTE_YOUR_SUPABASE_ANON_KEY";
+const configured=SUPABASE_URL.startsWith("https://")&&!SUPABASE_ANON_KEY.startsWith("PASTE_");
+const db=configured?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+const $=id=>document.getElementById(id);let cats=[],linkRows=[];
+function msg(s){$("dashMsg").textContent=s}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function sessionCheck(){if(!db)return;const {data}=await db.auth.getSession();if(data.session)showDashboard();}
+function showDashboard(){$("login").classList.add("hidden");$("dashboard").classList.remove("hidden");refresh();}
+$("loginBtn").onclick=async()=>{
+ if(!db){$("loginMsg").textContent="आधी README_MR.txt मधील Supabase setup करा आणि दोन्ही HTML फाईलमध्ये Project URL व anon key भरा.";return;}
+ const u=$("username").value.trim(),p=$("password").value;
+ if(!u||!p){$("loginMsg").textContent="Username आणि Password भरा.";return;}
+ $("loginBtn").disabled=true;$("loginMsg").textContent="Login होत आहे...";
+ const {data:lookup,error:lookupErr}=await db.rpc("get_admin_email",{p_username:u});
+ if(lookupErr||!lookup){$("loginMsg").textContent="Login अयशस्वी. Username तपासा किंवा Supabase setup तपासा.";$("loginBtn").disabled=false;return;}
+ const {error}=await db.auth.signInWithPassword({email:lookup,password:p});
+ $("loginBtn").disabled=false;
+ if(error){$("loginMsg").textContent="Login अयशस्वी. Username/Password तपासा.";return;}showDashboard();
+};
+$("logout").onclick=async()=>{await db.auth.signOut();$("dashboard").classList.add("hidden");$("login").classList.remove("hidden");$("password").value="";};
+async function refresh(){await loadCats();await loadLinks();}
+async function loadCats(){
+ const {data,error}=await db.from("categories").select("*").order("name_mr");
+ if(error){msg("Categories लोड झाल्या नाहीत: "+error.message);return;}
+ cats=data||[];$("catList").innerHTML=cats.map(c=>`<div class="item"><div><b>${safe(c.name_mr)}</b><small>${safe(c.name_en||"")}</small></div><div class="actions"><button class="secondary" onclick="editCat('${c.id}')">Edit</button><button class="danger" onclick="deleteCat('${c.id}')">Delete</button></div></div>`).join("")||"<p class='muted'>अजून Category नाही.</p>";
+ $("category").innerHTML='<option value="">Category निवडा</option>'+cats.map(c=>`<option value="${c.id}">${safe(c.name_mr)}</option>`).join("");
+}
+async function loadLinks(){
+ const {data,error}=await db.from("service_links").select("*,categories(name_mr)").order("created_at",{ascending:false});
+ if(error){msg("Links लोड झाल्या नाहीत: "+error.message);return;}
+ linkRows=data||[];$("linkList").innerHTML=linkRows.map(x=>`<div class="item"><div><b>${safe(x.title_mr)}</b><small>${safe(x.categories?.name_mr||"")} · ${safe(x.end_date||"तारीख नाही")} · ${safe(x.url)}</small></div><div class="actions"><button class="secondary" onclick="editLink('${x.id}')">Edit</button><button class="danger" onclick="deleteLink('${x.id}')">Delete</button></div></div>`).join("")||"<p class='muted'>अजून फॉर्म नाहीत.</p>";
+}
+$("addCat").onclick=async()=>{
+ const name_mr=$("catMr").value.trim(),name_en=$("catEn").value.trim();
+ if(!name_mr){msg("मराठी Category नाव भरा.");return;}
+ const {error}=await db.from("categories").insert({name_mr,name_en});
+ msg(error?"Category add झाली नाही: "+error.message:"Category यशस्वीरीत्या जोडली.");$("catMr").value="";$("catEn").value="";refresh();
+};
+window.editCat=async id=>{
+ const c=cats.find(x=>x.id===id);if(!c)return;
+ const mr=prompt("Category नाव (मराठी):",c.name_mr);if(mr===null)return;
+ const en=prompt("Category name (English):",c.name_en||"");if(en===null)return;
+ const {error}=await db.from("categories").update({name_mr:mr.trim(),name_en:en.trim()}).eq("id",id);
+ msg(error?"Update अयशस्वी: "+error.message:"Category अपडेट झाली.");refresh();
+};
+window.deleteCat=async id=>{
+ if(!confirm("ही Category आणि तिच्यातील सर्व फॉर्म/लिंक delete करायच्या?"))return;
+ const {error}=await db.from("categories").delete().eq("id",id);msg(error?"Delete अयशस्वी: "+error.message:"Category delete झाली.");refresh();
+};
+function clearForm(){["editId","titleMr","titleEn","url","startDate","endDate","descMr","descEn","documents"].forEach(x=>$(x).value="");$("category").value="";$("manualStatus").value="new";$("showNotice").checked=true;$("saveLink").textContent="Add Form / Link";$("cancelEdit").classList.add("hidden");}
+$("saveLink").onclick=async()=>{
+ const id=$("editId").value,title_mr=$("titleMr").value.trim(),title_en=$("titleEn").value.trim(),url=$("url").value.trim(),category_id=$("category").value;
+ try{const parsed=new URL(url);if(!["https:","http:"].includes(parsed.protocol))throw 0;}catch(e){msg("योग्य पूर्ण URL टाका. उदाहरण: https://example.gov.in");return;}
+ if(!title_mr||!category_id){msg("फॉर्मचे मराठी नाव आणि Category आवश्यक आहे.");return;}
+ const start_date=$("startDate").value||null,end_date=$("endDate").value||null;
+ if(start_date&&end_date&&end_date<start_date){msg("शेवटची तारीख सुरू होण्याच्या तारखेपूर्वी असू शकत नाही.");return;}
+ const payload={title_mr,title_en,url,category_id,start_date,end_date,description_mr:$("descMr").value.trim(),description_en:$("descEn").value.trim(),documents:$("documents").value.trim(),manual_status:$("manualStatus").value,show_notice:$("showNotice").checked};
+ const result=id?await db.from("service_links").update(payload).eq("id",id):await db.from("service_links").insert(payload);
+ msg(result.error?"Save अयशस्वी: "+result.error.message:"फॉर्म/लिंक यशस्वीरीत्या सेव्ह झाली.");clearForm();refresh();
+};
+window.editLink=id=>{
+ const x=linkRows.find(v=>v.id===id);if(!x)return;
+ $("editId").value=x.id;$("titleMr").value=x.title_mr;$("titleEn").value=x.title_en||"";$("url").value=x.url;$("startDate").value=x.start_date||"";$("endDate").value=x.end_date||"";$("descMr").value=x.description_mr||"";$("descEn").value=x.description_en||"";$("documents").value=x.documents||"";$("category").value=x.category_id;$("manualStatus").value=x.manual_status||"new";$("showNotice").checked=!!x.show_notice;$("saveLink").textContent="Update Form / Link";$("cancelEdit").classList.remove("hidden");window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+};
+window.deleteLink=async id=>{if(!confirm("हा फॉर्म delete करायचा?"))return;const {error}=await db.from("service_links").delete().eq("id",id);msg(error?"Delete अयशस्वी: "+error.message:"फॉर्म delete झाला.");refresh();};
+$("cancelEdit").onclick=clearForm;
+sessionCheck();
+</script></body></html>
